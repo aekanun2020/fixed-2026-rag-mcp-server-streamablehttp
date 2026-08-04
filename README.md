@@ -4,6 +4,8 @@ MCP server สำหรับค้นหาเอกสาร (RAG) แบบ *
 
 ใช้ **Qdrant** เป็น vector database และ **Ollama** (หรือ OpenAI) สำหรับสร้าง embedding — ทั้งสองตัวรวมอยู่ใน `docker-compose.yml` แล้ว — รันครั้งเดียวขึ้นมาครบทุกตัว ไม่ต้องติดตั้งแยกเอง
 
+Repository นี้คงโปรเจกต์เดิมจาก [`2026-2025-Best-MCP/rag-mcp-server-streamablehttp`](https://github.com/aekanun2020/2026-2025-Best-MCP/tree/main/rag-mcp-server-streamablehttp) และแก้เฉพาะ MCP SDK compatibility จาก `mcp>=1.2.0` เป็น `mcp>=1.28,<2` เพื่อให้โค้ดที่ใช้ FastMCP API ของ SDK v1 ทำงานได้หลัง MCP SDK 2.x ออก
+
 ## Features
 
 - **Streamable HTTP Transport** — ใช้ endpoint เดียว (`/mcp`) รับ POST/GET/DELETE ตามมาตรฐาน MCP ปัจจุบัน
@@ -41,15 +43,15 @@ MCP server สำหรับค้นหาเอกสาร (RAG) แบบ *
 เปิด `Command Prompt` (CMD) แล้วรัน:
 
 ```cmd
-git clone https://github.com/aekanun2020/2026-2025-Best-MCP.git
-cd 2026-2025-Best-MCP\rag-mcp-server-streamablehttp
+git clone https://github.com/aekanun2020/fixed-2026-rag-mcp-server-streamablehttp.git
+cd fixed-2026-rag-mcp-server-streamablehttp
 ```
 
-(ไม่มี Git? กดปุ่มสีเขียว **Code ▾** ที่ [หน้า repo](https://github.com/aekanun2020/2026-2025-Best-MCP) → **Download ZIP** → แตกไฟล์ → เปิดโฟลเดอร์ `rag-mcp-server-streamablehttp`)
+(ไม่มี Git? กดปุ่มสีเขียว **Code ▾** ที่ [หน้า repo](https://github.com/aekanun2020/fixed-2026-rag-mcp-server-streamablehttp) → **Download ZIP** → แตกไฟล์แล้วเปิดโฟลเดอร์โปรเจกต์)
 
 **2. เริ่มรัน server**
 
-เปิดโฟลเดอร์ `rag-mcp-server-streamablehttp` ใน File Explorer แล้ว **double-click ไฟล์ `start_docker.bat`**
+เปิดโฟลเดอร์โปรเจกต์ใน File Explorer แล้ว **double-click ไฟล์ `start_docker.bat`**
 
 หน้าต่าง CMD จะเปิดขึ้นมาและทำให้ทั้งหมดให้อัตโนมัติ:
 - สร้าง `.env` จาก `.env.example` (ถ้ายังไม่มี)
@@ -70,8 +72,8 @@ cd 2026-2025-Best-MCP\rag-mcp-server-streamablehttp
 เปิด `Terminal` แล้วรัน:
 
 ```bash
-git clone https://github.com/aekanun2020/2026-2025-Best-MCP.git
-cd 2026-2025-Best-MCP/rag-mcp-server-streamablehttp
+git clone https://github.com/aekanun2020/fixed-2026-rag-mcp-server-streamablehttp.git
+cd fixed-2026-rag-mcp-server-streamablehttp
 ```
 
 **2. เริ่มรัน server**
@@ -108,7 +110,7 @@ OPENAI_API_KEY=
 
 ## Managing the container
 
-ชื่อ container คือ **`rag-mcp-streamable-http`** — รันคำสั่งเหล่านี้จากในโฟลเดอร์ `rag-mcp-server-streamablehttp`
+ชื่อ container คือ **`rag-mcp-streamable-http`** — รันคำสั่งเหล่านี้จาก root ของ repository
 
 ```bash
 # เช็คสถานะ / health
